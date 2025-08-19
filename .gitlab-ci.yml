@@ -1,0 +1,7 @@
+variables:
+  BUILDER: "php-7.4"
+
+include:
+  - project: 'arquitectura-prisma/acquiring/factory-payments-online/decidir/ci-cd'
+    ref: main
+    file: 'pipelines/pipelinePHP-NET.yaml'

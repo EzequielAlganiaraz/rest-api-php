@@ -1,0 +1,2 @@
+#!/usr/bin/env groovy
+pipelinePhpNet("decidir2/rest-api-sdk-php","php-7-4")

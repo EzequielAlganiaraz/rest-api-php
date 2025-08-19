@@ -1,0 +1,84 @@
+{
+  "env": {
+    "LOGSTASH_URL": "logstash.marathon.l4lb.thisdcos.directory:5044",
+    "MARATHON_APP_LABEL_ENVIRONMENT": "prod"
+  },
+  "labels": {
+    "ENVIRONMENT": "produccion"
+  },
+  "id": "/decidir2/rest-api-sdk-php",
+  "acceptedResourceRoles": ["*"],
+  "backoffFactor": 1.15,
+  "backoffSeconds": 1,
+  "container": {
+    "type": "DOCKER",
+    "docker": {
+      "image": "IMAGE_PATTERN",
+      "forcePullImage": true,
+      "privileged": false,
+      "parameters": []
+    },
+    "volumes": [
+      {
+        "containerPath": "/etc/localtime",
+        "hostPath": "/etc/localtime",
+        "mode": "RO"
+      }
+    ],
+    "portMappings": [
+      {
+        "containerPort": 9000,
+        "hostPort": 0,
+        "labels": {
+          "VIP_0": "/rest-api-sdk-php:9000"
+        },
+        "protocol": "tcp"
+      }
+    ]
+  },
+  "cpus": 0.3,
+  "mem": 512,
+  "gpus": 0,
+  "disk": 0,
+  "fetch": [
+    {
+      "uri": "file:///data/registry-auth/docker.tar.gz",
+      "extract": true,
+      "executable": false,
+      "cache": false
+    }
+  ],
+  "healthChecks": [
+    {
+      "gracePeriodSeconds": 20,
+      "ignoreHttp1xx": false,
+      "intervalSeconds": 60,
+      "maxConsecutiveFailures": 3,
+      "portIndex": 0,
+      "timeoutSeconds": 20,
+      "delaySeconds": 15,
+      "protocol": "HTTP",
+      "path": "/healthcheck",
+      "ipProtocol": "IPv4"
+    }
+  ],
+  "instances": 1,
+  "maxLaunchDelaySeconds": 300,
+  "networks": [
+    {
+      "mode": "container/bridge"
+    }
+  ],
+  "requirePorts": false,
+  "upgradeStrategy": {
+    "maximumOverCapacity": 1,
+    "minimumHealthCapacity": 1
+  },
+  "killSelection": "YOUNGEST_FIRST",
+  "unreachableStrategy": {
+    "inactiveAfterSeconds": 0,
+    "expungeAfterSeconds": 0
+  },
+  "role": "slave_public",
+  "constraints": []
+}
